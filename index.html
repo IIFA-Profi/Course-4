@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular &amp; .NET – Curs 4 · Services &amp; Forms</title>
+<meta name="description" content="Angular &amp; .NET, Curs 4 – Services and forms: template-driven and reactive forms, validators, design patterns, dependency injection and services, as a scroll story.">
+<link rel="icon" href="img/trimble.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gadgets.css">
+</head>
+<body>
+
+<!-- ============ top bar ============ -->
+<header class="topbar">
+  <button class="tb-menu" id="menuBtn" aria-label="Open the course map"><span></span><span></span><span></span></button>
+  <a class="tb-brand" href="#s1" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><span class="tb-logo"><img src="img/trimble.png" alt="Trimble"></span><span>Angular &amp; .NET · Curs 4</span></a>
+  <div class="tb-chap" id="tbChap"><b>Introduction</b></div>
+  <div class="tb-count"><b id="tbNum">01</b> / <span id="tbTotal">37</span></div>
+  <button class="tb-toggle" id="themeBtn" aria-label="Switch light or dark theme">&#9788;</button>
+  <div class="progress" id="progress"></div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Jump between slides"></nav>
+<div class="kbd-hint" aria-hidden="true"><kbd>&#8595;</kbd><kbd>&#8593;</kbd> next / previous slide</div>
+
+<div class="toc-overlay" id="tocOverlay"></div>
+<aside class="toc" id="toc" aria-label="Course map">
+  <header><h3>Course map</h3><button class="tb-toggle" id="tocClose" aria-label="Close">&#10005;</button></header>
+  <div class="toc-body" id="tocBody"></div>
+</aside>
+
+<main>
+
+<!-- =====================================================================
+     01 · HERO
+     ===================================================================== -->
+<section id="s1" class="slide hero" data-chapter="Introduction" data-label="Start">
+  <div class="hero-top">
+    <div class="hero-plus" aria-hidden="true"></div>
+    <svg class="hero-orbit" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".9" stroke-dasharray="1.5 7"/>
+      <circle cx="100" cy="100" r="74" fill="none" stroke="#F7B500" stroke-opacity=".5" stroke-width=".6" stroke-dasharray="0.8 5"/>
+    </svg>
+    <div class="wrap">
+      <img class="hero-logo" src="img/trimble.png" alt="Trimble">
+      <div class="hero-tag">Angular &amp; .NET · Curs 4</div>
+    </div>
+    <div class="hero-chev" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="hero-bottom">
+    <div class="wrap hero-row">
+      <span class="hero-burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="hero-text">
+      <h1 class="hero-title" id="heroTitle"><span class="w" style="--d:.05s">Interfete</span> <span class="w" style="--d:.18s">Interactive</span> <span class="w" style="--d:.31s">Folosind</span> <span class="w amber" style="--d:.44s">Agentic</span> <span class="w amber" style="--d:.57s">AI</span></h1>
+      <p class="hero-sub rv" style="--d:.8s">- Services &amp; Forms -</p>
+      <div class="row rv" style="--d:1s; margin-top:26px">
+        <a class="chip" href="#s2">01 · Forms</a>
+        <a class="chip" href="#s4">02 · Template-Driven</a>
+        <a class="chip" href="#s10">03 · Reactive Forms</a>
+        <a class="chip" href="#s18">04 · Validators</a>
+        <a class="chip" href="#s21">05 · Design Patterns</a>
+        <a class="chip" href="#s27">06 · Services</a>
+      </div>
+      <p class="rv" style="--d:1.2s"><span class="cue"><i></i> Scroll</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     02 · CHAPTER — FORMS
+     ===================================================================== -->
+<section id="s2" class="slide chapter" data-chapter="Forms" data-label="Forms">
+  <div class="chap-left">
+    <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="arc" d="M-20 520 C 200 200, 520 160, 840 420"/>
+      <path class="arc gold" d="M-20 610 C 240 330, 560 300, 840 540"/>
+    </svg>
+    <div class="chap-num">01</div>
+    <div class="chap-box chap-title">Forms</div>
+    <div class="chap-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="chap-right">
+    <h3>Inside this chapter</h3>
+    <ul class="chap-list">
+      <li class="rv" style="--d:.1s"><b>03</b><span>Forms overview</span></li>
+      <li class="rv" style="--d:.18s"><b>04</b><span>Template Driven</span></li>
+      <li class="rv" style="--d:.26s"><b>10</b><span>Reactive Forms</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     03 · FORMS — OVERVIEW
+     ===================================================================== -->
+<section id="s3" class="slide" data-chapter="Forms" data-label="Forms overview">
+  <div class="wrap grid2">
+    <div>
+      <div class="eyebrow rv">03 · Forms</div>
+      <h2 class="h-title rv">Angular - Forms</h2>
+      <p class="lead rv" style="--d:.1s">Is a mechanism used to manage user input, track state changes, and handle data validation. It acts as the bridge between the UI and your application's data model.</p>
+      <p class="rv" style="--d:.16s">Angular offers <b>two distinct approaches</b> to handling forms, depending on how much control or automation you need:</p>
+      <div class="grid2" style="gap:16px">
+        <a class="card spot tilt bind-card rv" href="#s4" style="--d:.2s"><div class="sym">01</div><h3>Template-Driven Forms</h3><p>Angular does the work, driven by HTML directives</p><div class="go">Open lesson</div></a>
+        <a class="card spot tilt bind-card rv" href="#s10" style="--d:.28s"><div class="sym">02</div><h3>Reactive Forms</h3><p>You own the structure and the logic in TypeScript</p><div class="go">Open lesson</div></a>
+      </div>
+    </div>
+    <div>
+      <div class="par" data-par="0.06">
+        <figure class="fig mascot bob rv-s" style="--d:.2s"><img src="img/image51.png" alt="Otter reading two form scrolls"></figure>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gadget rv" data-skin="parch">
+      <div class="gadget-head"><h4>Pick a scroll: automation or control</h4><span class="gtag">Choose one</span></div>
+      <div class="scrolls" id="scrolls">
+        <button class="scroll" data-m="auto" aria-pressed="false">
+          <span class="rod"></span>
+          <span class="sheet"><b>Automation</b><span class="more">Angular does the work, driven by HTML directives. Less code for you.</span></span>
+          <span class="rod"></span>
+        </button>
+        <button class="scroll" data-m="ctrl" aria-pressed="false">
+          <span class="rod"></span>
+          <span class="sheet"><b>Control</b><span class="more">You own the structure and the rules, in TypeScript.</span></span>
+          <span class="rod"></span>
+        </button>
+      </div>
+      <div class="meter-row"><span class="lbl" style="margin:0">TypeScript you write</span><div class="meter"><i id="scMeter"></i></div><span class="mono" id="scWord">—</span></div>
+      <div class="out" id="scOut" style="min-height:70px; font:500 15px/1.6 var(--body)">Unroll one of the scrolls to read what it means.</div>
+      <p class="muted" style="font-size:14px; margin:12px 0 0">Start with the simplest one that fits. Move to reactive once your rules start to change at runtime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     04 · CHAPTER — TEMPLATE DRIVEN
+     ===================================================================== -->
+<section id="s4" class="slide chapter" data-chapter="Template-Driven" data-label="Template Driven">
+  <div class="chap-left">
+    <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="arc" d="M-20 520 C 200 200, 520 160, 840 420"/>
+      <path class="arc gold" d="M-20 610 C 240 330, 560 300, 840 540"/>
+    </svg>
+    <div class="chap-num">02</div>
+    <div class="chap-box chap-title">Template Driven</div>
+    <div class="chap-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="chap-right">
+    <h3>Inside this chapter</h3>
+    <ul class="chap-list">
+      <li class="rv" style="--d:.1s"><b>05</b><span>Key components</span></li>
+      <li class="rv" style="--d:.18s"><b>06</b><span>The setup &amp; the form object</span></li>
+      <li class="rv" style="--d:.26s"><b>07</b><span>Binds &amp; tracks the form</span></li>
+      <li class="rv" style="--d:.34s"><b>08</b><span>Submit &amp; template variables</span></li>
+      <li class="rv" style="--d:.42s"><b>09</b><span>When to use template-driven forms</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     05 · TEMPLATE DRIVEN — KEY COMPONENTS
+     ===================================================================== -->
+<section id="s5" class="slide" data-chapter="Template-Driven" data-label="Key components">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">05 · Template Driven</div>
+      <h2 class="h-title rv">Angular - Template Driven Forms</h2>
+      <div class="par" data-par="0.05">
+        <figure class="fig mascot bob rv-s" style="--d:.1s"><img src="img/image55.png" alt="Otter driving a steampunk car that carries a TEMPLATE sign"></figure>
+      </div>
+      <p class="lead rv" style="margin-top:14px">In a template-driven form, you don't write much TypeScript code. Instead, you use a special directive called <b>ngModel</b>. This creates a two-way bridge between your HTML input and a variable in your code.</p>
+    </div>
+    <div>
+      <span class="lbl rv">Key Components</span>
+      <div class="gadget" style="margin-top:0" data-skin="steam">
+        <div class="gadget-head"><h4>Meet the four gears</h4><span class="gtag">Click a gear</span></div>
+        <div class="gears" id="kcGears">
+          <button class="gear on" data-k="fm"><i class="puff" aria-hidden="true"></i><svg class="gsvg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="13" stroke-dasharray="8 6.6"/><circle cx="50" cy="50" r="30" fill="currentColor"/><circle cx="50" cy="50" r="11" fill="#2a1a06"/></svg><b>FormsModule</b><small>1</small></button>
+          <button class="gear" data-k="ngm"><i class="puff" aria-hidden="true"></i><svg class="gsvg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="13" stroke-dasharray="8 6.6"/><circle cx="50" cy="50" r="30" fill="currentColor"/><circle cx="50" cy="50" r="11" fill="#2a1a06"/></svg><b>NgModel</b><small>2</small></button>
+          <button class="gear" data-k="ngf"><i class="puff" aria-hidden="true"></i><svg class="gsvg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="13" stroke-dasharray="8 6.6"/><circle cx="50" cy="50" r="30" fill="currentColor"/><circle cx="50" cy="50" r="11" fill="#2a1a06"/></svg><b>NgForm</b><small>3</small></button>
+          <button class="gear" data-k="tv"><i class="puff" aria-hidden="true"></i><svg class="gsvg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="13" stroke-dasharray="8 6.6"/><circle cx="50" cy="50" r="30" fill="currentColor"/><circle cx="50" cy="50" r="11" fill="#2a1a06"/></svg><b>Template vars</b><small>4</small></button>
+        </div>
+        <div class="row" style="justify-content:space-between; margin-bottom:12px">
+          <span class="mono muted" style="font-size:12px">the code lights up with the gear</span>
+          <button class="btn sm" id="kcPlay">▶ Walk through all four</button>
+        </div>
+        <pre class="code" id="kcCode"><button class="copy" data-copy>Copy</button><code><span class="ln" data-k="fm"><span class="tk-com">// app.component.ts (standalone)</span>
+<span class="tk-kw">imports</span>: [FormsModule]</span>
+
+<span class="ln" data-k="ngf tv"><span class="tk-tag">&lt;form</span> <span class="tk-attr">#userForm</span>=<span class="tk-str">"ngForm"</span><span class="tk-tag">&gt;</span></span>
+<span class="ln" data-k="ngm tv">  <span class="tk-tag">&lt;input</span> <span class="tk-attr">name</span>=<span class="tk-str">"email"</span></span>
+<span class="ln" data-k="ngm">         <span class="tk-attr">[(ngModel)]</span>=<span class="tk-str">"user.email"</span></span>
+<span class="ln" data-k="tv">         <span class="tk-attr">#email</span>=<span class="tk-str">"ngModel"</span><span class="tk-tag">&gt;</span></span>
+<span class="ln" data-k="ngf"><span class="tk-tag">&lt;/form&gt;</span></span></code></pre>
+        <div class="out" id="kcOut" style="display:block; margin-top:14px; min-height:70px; font:500 15px/1.6 var(--body)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     06 · TEMPLATE DRIVEN — SETUP & FORM OBJECT (scrollytelling)
+     ===================================================================== -->
+<section id="s6" class="slide alt" data-chapter="Template-Driven" data-label="Setup &amp; form object">
+  <div class="wrap">
+    <div class="eyebrow rv">06 · Template Driven</div>
+    <h2 class="h-title rv">Angular - Template Driven Forms</h2>
+    <div class="scrolly" data-scrolly>
+      <div class="stage">
+        <div class="stage-card">
+          <span class="lbl">Template · live</span>
+          <form id="tdForm" class="gbox stack" novalidate>
+            <label class="lbl" for="tdEmail" style="margin:0">Email · name="email" [(ngModel)] required</label>
+            <input class="field" id="tdEmail" name="email" type="email" required placeholder="type something, then click away" autocomplete="off">
+          </form>
+          <div class="note" data-st="1" style="margin-top:14px">Control created: <b>email</b> is now a control with a value, a validity and a touched state.</div>
+          <pre class="code" data-st="2" style="margin-top:14px"><code>userForm.value   → { email: "<span id="tdValue"></span>" }
+userForm.valid   → <span id="tdValid" class="tk-bad">false</span>
+userForm.touched → <span id="tdTouched">false</span></code></pre>
+          <div class="stage-cap" id="tdCap"></div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step" data-state="1">
+          <span class="pill">Step 1</span>
+          <h3>The Setup</h3>
+          <p>You give each input a name and the <code>[(ngModel)]</code> directive. Angular then creates a "Control" object for that input automatically.</p>
+        </div>
+        <div class="step" data-state="2">
+          <span class="pill">Step 2</span>
+          <h3>The Form Object</h3>
+          <p>Angular looks at your <code>&lt;form&gt;</code> tag and automatically wraps it in a secret object called <b>NgForm</b>. This object keeps track of everything:</p>
+          <ul class="bullets-c" style="margin-top:12px">
+            <li><b>Value:</b> What has the user typed?</li>
+            <li><b>Validity:</b> Is the email address valid? Did they skip a required field?</li>
+            <li><b>State:</b> Has the user touched the input yet? (touched vs untouched)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     07 · TEMPLATE DRIVEN — BINDS & TRACKS (annotated screenshot)
+     ===================================================================== -->
+<section id="s7" class="slide" data-chapter="Template-Driven" data-label="Binds &amp; tracks">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">07 · Template Driven</div>
+      <h2 class="h-title rv">Angular - Template Driven Forms</h2>
+      <p class="lead rv" style="--d:.1s">Two things happen at the same time: the form is tracked as a whole, and each input is bound to your data. Tap a pin to see which part does what.</p>
+      <div class="out plate rv" id="hotOut" style="display:block; min-height:96px; margin-top:18px; font:500 15px/1.6 var(--body)"></div>
+      <figure class="fig mascot bob rv-s" style="--d:.2s; margin-top:22px"><img src="img/image21.jpg" alt="Otter teacher pointing at a mathematics board" style="max-height:300px; width:auto; border-radius:18px"></figure>
+    </div>
+    <div>
+      <div class="hotwrap rv-r">
+        <span class="scan" aria-hidden="true"></span>
+        <img src="img/image28.png" alt="Code: a template-driven form with ngForm, ngSubmit, ngModel and a template variable">
+        <button class="hot" style="left:80%; top:4%" data-hot="1" aria-label="Pin 1: binds and tracks the form">1</button>
+        <button class="hot" style="left:50%; top:23%" data-hot="2" aria-label="Pin 2: two-way binding">2</button>
+        <button class="hot" style="left:38%; top:30%" data-hot="3" aria-label="Pin 3: tracks this input">3</button>
+      </div>
+      <p class="muted rv" style="font-size:14px; margin-top:12px">Pins: <b>1</b> Binds &amp; tracks the form · <b>2</b> Two-Way Binding · <b>3</b> Tracks this input</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     08 · TEMPLATE DRIVEN — SUBMIT & TEMPLATE VARIABLES (live form)
+     ===================================================================== -->
+<section id="s8" class="slide alt" data-chapter="Template-Driven" data-label="Submit &amp; #ids">
+  <div class="wrap">
+    <div class="eyebrow rv">08 · Template Driven</div>
+    <h2 class="h-title rv">Angular - Submit Template Driven Forms</h2>
+    <div class="grid2 top">
+      <div class="stack">
+        <div class="card rv">
+          <h3 style="font:700 19px var(--display); margin-bottom:8px">NgSubmit</h3>
+          <p class="muted" style="margin:0">Not required, but makes this form type cleaner. It requires a submit button (although workarounds probably work).</p>
+        </div>
+        <div class="card rv" style="--d:.1s">
+          <h3 style="font:700 19px var(--display); margin-bottom:8px">#Ids</h3>
+          <ul class="bullets-c" style="margin-bottom:12px">
+            <li>You can use them to define parts of your form (e.g. <code>#userform = "ngForm"</code>)</li>
+            <li>Use them for defining inputs you want to have specific validation (<code>#email = "ngModel"</code>)</li>
+            <li>With those "defined parts" you can create validation or send them to TypeScript</li>
+          </ul>
+          <p style="margin:0">E.G <code>@if (email.errors) { ~ show error ~ }</code></p>
+          <p class="muted" style="margin:6px 0 0; font-size:14px">← <b>email</b> here is not a TS variable defined by us.</p>
+        </div>
+      </div>
+      <div class="gadget rv-r" data-skin="post" style="margin-top:0">
+        <div class="gadget-head"><h4>Live sign-up form</h4><span class="gtag">Try it</span></div>
+        <form id="suForm" class="su-form" novalidate>
+          <div class="su-field">
+            <label class="lbl" for="suName" style="margin:0">Name · #name="ngModel" · required</label>
+            <input class="field" id="suName" name="name" placeholder="e.g. Ada" autocomplete="off">
+            <div class="fe" id="suNameErr"></div>
+          </div>
+          <div class="su-field">
+            <label class="lbl" for="suEmail" style="margin:0">Email · #email="ngModel" · required, email</label>
+            <input class="field" id="suEmail" name="email" placeholder="you@example.com" autocomplete="off">
+            <div class="fe" id="suEmailErr"></div>
+          </div>
+          <div class="row su-actions">
+            <button type="submit" class="btn primary" id="suSubmit">Submit</button>
+            <span class="mono muted" id="suState" style="font-size:12px"></span>
+          </div>
+        </form>
+        <div class="mailbox"><span class="env" id="suEnv" aria-hidden="true"></span></div>
+        <span class="lbl">Output</span>
+        <div class="log" id="suLog"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     09 · TEMPLATE DRIVEN — WHEN TO USE
+     ===================================================================== -->
+<section id="s9" class="slide" data-chapter="Template-Driven" data-label="When to use">
+  <div class="wrap">
+    <div class="eyebrow rv">09 · Template Driven</div>
+    <h2 class="h-title rv">Angular - When To Use Template Driven Forms</h2>
+    <div class="grid2 top">
+      <div class="stack">
+        <div class="card rv">
+          <span class="pill">1</span>
+          <h3 style="font:700 19px var(--display); margin:12px 0 8px">Simple Requirements</h3>
+          <p class="muted" style="margin:0">If you are building a straightforward form, template-driven forms are ideal. They require significantly less boilerplate code in your TypeScript file compared to Reactive forms.</p>
+        </div>
+        <div class="card rv" style="--d:.1s">
+          <span class="pill">2</span>
+          <h3 style="font:700 19px var(--display); margin:12px 0 8px">Minimal Logic</h3>
+          <p class="muted" style="margin:0">Use them when your form logic is static. If your validation rules don't change dynamically (e.g., "Field B is only required if Field A is 'Yes'"), the template-driven approach is much cleaner.</p>
+        </div>
+      </div>
+      <div class="gadget rv-r" data-skin="case" style="margin-top:0">
+        <div class="gadget-head"><h4>Sort the cards: which approach fits?</h4><span class="gtag">Score <b id="pickScore">0</b> / 4</span></div>
+        <div class="pick" id="pickList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     QUICK CHECK 1 — FORMS BASICS
+     ===================================================================== -->
+<section id="q1" class="slide quiz-slide" data-chapter="Template-Driven" data-label="Quick check 1">
+  <div class="wrap">
+    <div class="eyebrow rv">Quick check · Q1</div>
+    <h2 class="h-title rv">Forms basics in 3 questions</h2>
+    <div class="quiz-card rv" data-quiz data-skin="parch">
+      <div class="quiz-q" data-q>
+        <h4>1. Which approach keeps the form logic and data structure inside your TypeScript code?</h4>
+        <div class="opts">
+          <button class="opt" data-exp="Template-driven forms rely heavily on HTML directives."><span class="k">A</span>Template-driven forms</button>
+          <button class="opt" data-ok data-exp="Reactive forms keep the logic and data structure inside your TypeScript code."><span class="k">B</span>Reactive forms</button>
+          <button class="opt" data-exp="Only one of the two keeps the logic in TypeScript."><span class="k">C</span>Both, equally</button>
+          <button class="opt" data-exp="Reactive forms are exactly the approach that does this."><span class="k">D</span>Neither</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-q" data-q>
+        <h4>2. Which directive creates the two-way bridge between an HTML input and a variable?</h4>
+        <div class="opts">
+          <button class="opt" data-exp="ngSubmit handles the form submission, not the binding."><span class="k">A</span>ngSubmit</button>
+          <button class="opt" data-ok data-exp="ngModel creates the two-way bridge in template-driven forms."><span class="k">B</span>ngModel</button>
+          <button class="opt" data-exp="FormBuilder is a service used by reactive forms."><span class="k">C</span>FormBuilder</button>
+          <button class="opt" data-exp="Validators.required is a validation rule, not a binding."><span class="k">D</span>Validators.required</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-q" data-q>
+        <h4>3. What does Angular automatically wrap your &lt;form&gt; tag in, in a template-driven form?</h4>
+        <div class="opts">
+          <button class="opt" data-exp="Reactive forms use a FormGroup that you create yourself."><span class="k">A</span>FormGroup</button>
+          <button class="opt" data-exp="FormArray is meant for dynamic lists of controls."><span class="k">B</span>FormArray</button>
+          <button class="opt" data-ok data-exp="NgForm is the secret object that tracks the whole form."><span class="k">C</span>NgForm</button>
+          <button class="opt" data-exp="A service is a separate class, not a form wrapper."><span class="k">D</span>A Service</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-score">
+        <span>Score <b class="qs">0</b> / 3</span>
+        <div class="bar-track"><i></i></div>
+        <button class="btn sm reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     10 · CHAPTER — REACTIVE FORMS
+     ===================================================================== -->
+<section id="s10" class="slide chapter" data-chapter="Reactive Forms" data-label="Reactive Forms">
+  <div class="chap-left">
+    <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="arc" d="M-20 520 C 200 200, 520 160, 840 420"/>
+      <path class="arc gold" d="M-20 610 C 240 330, 560 300, 840 540"/>
+    </svg>
+    <div class="chap-num">03</div>
+    <div class="chap-box chap-title">Reactive Forms</div>
+    <div class="chap-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="chap-right">
+    <h3>Inside this chapter</h3>
+    <ul class="chap-list">
+      <li class="rv" style="--d:.06s"><b>11</b><span>Reactive forms overview</span></li>
+      <li class="rv" style="--d:.12s"><b>12</b><span>Code to template</span></li>
+      <li class="rv" style="--d:.18s"><b>13</b><span>Form Control</span></li>
+      <li class="rv" style="--d:.24s"><b>14</b><span>Form Group</span></li>
+      <li class="rv" style="--d:.3s"><b>15</b><span>Form Group code &amp; group validation</span></li>
+      <li class="rv" style="--d:.36s"><b>16</b><span>Form Array</span></li>
+      <li class="rv" style="--d:.42s"><b>17</b><span>Form Array code</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     11 · REACTIVE FORMS — OVERVIEW
+     ===================================================================== -->
+<section id="s11" class="slide" data-chapter="Reactive Forms" data-label="Reactive forms">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">11 · Reactive Forms</div>
+      <h2 class="h-title rv">Angular - Reactive Forms</h2>
+      <p class="lead rv">A Reactive Form is a model-driven approach to handling form inputs and validations. Unlike the "Template-driven" approach (which relies heavily on HTML directives), <b>Reactive Forms keep the logic and data structure inside your TypeScript code.</b></p>
+      <span class="lbl rv" style="margin-top:18px">Key Components:</span>
+      <ol class="feat rv" style="margin:0">
+        <li><b>Form Group</b> · a fixed set of fields</li>
+        <li><b>Form Control</b> · a single input</li>
+        <li><b>Form Array</b> · a dynamic list</li>
+      </ol>
+    </div>
+    <div class="grid2" style="gap:14px">
+      <figure class="fig mascot bob rv-s" style="--d:.1s"><img src="img/image52.png" alt="Surprised otter with its arms in the air"></figure>
+      <figure class="fig mascot bob-2 rv-s" style="--d:.2s"><img src="img/image53.png" alt="Otter facing a shark that holds a toy gun"></figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gadget rv" data-skin="holo">
+      <div class="gadget-head"><h4>Your form model as a tree</h4><div class="row" style="gap:8px"><button class="btn sm" id="treeBuild">Build the tree</button><span class="gtag">Click a node</span></div></div>
+      <div class="grid2 top">
+        <ul class="tree" id="treeRoot">
+          <li><span class="tn grp" data-kind="grp" data-name="FormGroup">FormGroup <small>userForm</small></span>
+            <ul>
+              <li><span class="tn ctl" data-kind="ctl" data-name="FormControl">FormControl <small>firstName</small></span></li>
+              <li><span class="tn ctl" data-kind="ctl" data-name="FormControl">FormControl <small>lastName</small></span></li>
+              <li><span class="tn arr" data-kind="arr" data-name="FormArray">FormArray <small>skills</small></span>
+                <ul>
+                  <li><span class="tn ctl" data-kind="ctl" data-name="FormControl">FormControl <small>0</small></span></li>
+                  <li><span class="tn ctl" data-kind="ctl" data-name="FormControl">FormControl <small>1</small></span></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <div class="out tree-out" id="treeOut">Pick a node: each one plays a different role in the form.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     12 · REACTIVE FORMS — CODE TO TEMPLATE (scrollytelling)
+     ===================================================================== -->
+<section id="s12" class="slide alt" data-chapter="Reactive Forms" data-label="Code to template">
+  <div class="wrap">
+    <div class="eyebrow rv">12 · Reactive Forms</div>
+    <h2 class="h-title rv">Angular - Reactive Forms</h2>
+    <p class="lead rv">In a Reactive Form, the data flows from the Code to the Template:</p>
+    <div class="scrolly" data-scrolly>
+      <div class="stage">
+        <div class="stage-card" data-skin="holo">
+          <span class="lbl">Code → template → live</span>
+          <pre class="code" data-st="1"><code><span class="tk-com">// 1 · the structure, in TypeScript</span>
+<span class="tk-kw">form</span> = <span class="tk-kw">new</span> FormGroup({
+  name: <span class="tk-kw">new</span> FormControl(<span class="tk-str">''</span>)
+});</code></pre>
+          <pre class="code" data-st="2" style="margin-top:12px"><code><span class="tk-com">&lt;!-- 2 · linked to the HTML --&gt;</span>
+<span class="tk-tag">&lt;form</span> <span class="tk-attr">[formGroup]</span>=<span class="tk-str">"form"</span><span class="tk-tag">&gt;</span>
+  <span class="tk-tag">&lt;input</span> <span class="tk-attr">formControlName</span>=<span class="tk-str">"name"</span><span class="tk-tag">&gt;</span>
+<span class="tk-tag">&lt;/form&gt;</span></code></pre>
+          <div class="gbox" data-st="3" style="margin-top:12px">
+            <label class="lbl" for="rfName">3 · type here, the FormControl updates</label>
+            <input class="field" id="rfName" placeholder="Start typing…" autocomplete="off">
+            <div class="log" id="rfLog" style="margin-top:10px; min-height:96px"></div>
+          </div>
+          <div class="stage-cap" id="rfCap"></div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step" data-state="1">
+          <span class="pill">Step 1</span>
+          <h3>You define the structure</h3>
+          <p>You define the structure in your TypeScript file using <b>FormGroup</b> and <b>FormControl</b>.</p>
+        </div>
+        <div class="step" data-state="2">
+          <span class="pill">Step 2</span>
+          <h3>You link it to the HTML</h3>
+          <p>You "link" that structure to your HTML using the <code>[formGroup]</code> and <code>formControlName</code> directives.</p>
+        </div>
+        <div class="step" data-state="3">
+          <span class="pill">Step 3</span>
+          <h3>The data flows back</h3>
+          <p>As the user types, the FormControl updates automatically, and you can subscribe to these changes in real-time.</p>
+          <div class="fig mascot bob" style="margin-top:18px"><img src="img/image54.png" alt="Otter reading a glowing form on a hologram"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     13 · REACTIVE FORMS — FORM CONTROL
+     ===================================================================== -->
+<section id="s13" class="slide" data-chapter="Reactive Forms" data-label="Form Control">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">13 · Reactive Forms</div>
+      <h2 class="h-title rv">Angular - Reactive Forms - Form Control</h2>
+      <p class="lead rv">It is the smallest functional unit in Angular's Reactive Forms system.</p>
+      <p class="rv">Is a class that tracks the value and validation status of a single input field, like a text box, a slider, or a checkbox.</p>
+      <p class="rv">It manages three main things:</p>
+      <div class="stack rv">
+        <div class="card" style="padding:16px 18px"><b>The Value</b><p class="muted" style="margin:4px 0 0; font-size:15px">It holds the current data (e.g., "John Doe").</p></div>
+        <div class="card" style="padding:16px 18px"><b>Validation Status</b><p class="muted" style="margin:4px 0 0; font-size:15px">It knows if the field is <span class="term" tabindex="0" data-tip="VALID: the rules pass. INVALID: a rule fails. PENDING: an async check is running. DISABLED: the control is switched off.">VALID, INVALID, PENDING, or DISABLED</span>.</p></div>
+        <div class="card" style="padding:16px 18px"><b>User Interaction</b><p class="muted" style="margin:4px 0 0; font-size:15px">It tracks if the user has <span class="term" tabindex="0" data-tip="touched: the user has focused the field and left it.">touched/untouched</span> or changed its value (<span class="term" tabindex="0" data-tip="dirty: the user has changed the value at least once.">dirty</span>/<span class="term" tabindex="0" data-tip="pristine: the value has not been changed by the user yet.">pristine</span>).</p></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="fig code rv-r"><img src="img/image24.png" alt="Import FormControl and Validators, then create a required control with an initial value"></div>
+      <div class="fig code rv-r" style="--d:.1s"><img src="img/image22.png" alt="Template: an input bound with formControl, and interpolation of the control value and validity"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gadget rv" data-skin="holo">
+      <div class="gadget-head"><h4>A live FormControl</h4><span class="gtag">new FormControl('', Validators.required)</span></div>
+      <div class="grid2 top">
+        <div class="gbox stack">
+          <label class="lbl" for="fcIn">Type a name (required)</label>
+          <input class="field" id="fcIn" placeholder="John Doe" autocomplete="off">
+          <div class="row" style="gap:8px">
+            <button class="btn sm" id="fcReset">reset()</button>
+            <button class="btn sm" id="fcToggle">disable()</button>
+            <button class="btn sm" id="fcTouch">markAsTouched()</button>
+          </div>
+        </div>
+        <div class="gbox">
+          <span class="lbl">Signal · one light per character</span>
+          <div class="leds" id="fcLeds" data-s="INVALID"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="status-big invalid" id="fcBig">INVALID</div>
+          <div class="chips" id="fcFlags" style="margin-bottom:14px">
+            <span class="chip" data-f="pristine">pristine</span>
+            <span class="chip" data-f="dirty">dirty</span>
+            <span class="chip" data-f="untouched">untouched</span>
+            <span class="chip" data-f="touched">touched</span>
+          </div>
+          <pre class="code"><code>control.value  → "<span id="fcVal"></span>"
+control.status → <span id="fcStatus">INVALID</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     14 · REACTIVE FORMS — FORM GROUP (the squad)
+     ===================================================================== -->
+<section id="s14" class="slide alt" data-chapter="Reactive Forms" data-label="Form Group">
+  <div class="wrap">
+    <div class="eyebrow rv">14 · Reactive Forms</div>
+    <h2 class="h-title rv">Angular - Reactive Forms - Form Group</h2>
+    <div class="grid2 top">
+      <div>
+        <blockquote class="quote rv">"If a FormControl is a single soldier, a FormGroup is the entire squad."</blockquote>
+        <p class="rv">A FormGroup tracks the status of its children. If one input in the group is invalid, the entire group is marked as invalid</p>
+        <span class="lbl rv" style="margin-top:16px">Key Features:</span>
+        <ol class="feat rv">
+          <li><b>Object Mapping:</b> It collects the values of each child control into a neat JSON object.</li>
+          <li><b>Group Validation:</b> You can apply validation to the group as a whole (e.g., checking if the "Password" and "Confirm Password" fields match).</li>
+          <li><b>Status Tracking:</b> It provides a unified state for pristine, dirty, valid, and invalid properties.</li>
+        </ol>
+        <figure class="fig mascot bob rv-s" style="max-width:360px"><img src="img/image56.png" alt="Otter squad in camouflage uniforms"></figure>
+      </div>
+      <div class="gadget rv-r" data-skin="squad" style="margin-top:0">
+        <div class="gadget-head"><h4>Build the squad</h4><span class="gtag">FormGroup</span></div>
+        <div class="squad" id="squad">
+          <div class="tag bad" id="sqFirst"><span class="hole"></span><span class="lamp"></span><h5>firstName</h5><input class="field" data-sq="firstName" placeholder="First" autocomplete="off" aria-label="firstName"></div>
+          <div class="tag bad" id="sqLast"><span class="hole"></span><span class="lamp"></span><h5>lastName</h5><input class="field" data-sq="lastName" placeholder="Last" autocomplete="off" aria-label="lastName"></div>
+          <div class="tag bad" id="sqEmail"><span class="hole"></span><span class="lamp"></span><h5>email</h5><input class="field" data-sq="email" placeholder="email" autocomplete="off" aria-label="email"></div>
+        </div>
+        <div class="ready"><span class="stamp" id="sqStamp">Squad incomplete</span><span class="mono muted" id="sqCount">0 / 3 ready</span></div>
+        <div class="note" id="sqBanner"></div>
+        <span class="lbl" style="margin-top:16px">group.value</span>
+        <pre class="code"><code id="sqJson"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     15 · REACTIVE FORMS — FORM GROUP CODE & GROUP VALIDATION
+     ===================================================================== -->
+<section id="s15" class="slide" data-chapter="Reactive Forms" data-label="Group code">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">15 · Reactive Forms</div>
+      <h2 class="h-title rv">Angular - Reactive Forms - Form Group</h2>
+      <p class="lead rv"><b>*FormGroup requires <span class="term" tabindex="0" data-tip="formControlName binds a template input to a control inside the FormGroup. Use it instead of [formControl].">formControlName</span> instead of FormControl</b></p>
+      <div class="stack" style="margin-top:18px">
+        <div class="fig code rv"><img src="img/image26.png" alt="Import FormGroup, FormControl and Validators, then create a userForm group"></div>
+        <div class="fig code rv" style="--d:.1s"><img src="img/image25.png" alt="Template: a form with [formGroup] and two inputs using formControlName"></div>
+      </div>
+      <figure class="fig mascot bob rv-s" style="max-width:300px; margin-top:12px"><img src="img/image57.png" alt="Soldier otter running past a tank"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="squad" style="margin-top:0">
+      <div class="gadget-head"><h4>Group validation: passwords must match</h4><span class="gtag">group-level</span></div>
+      <p class="muted" style="font-size:14px; margin:0 0 12px">The error belongs to the <b>group</b>, not to one field. Type a password, then repeat it. Match them and the vault opens.</p>
+      <div class="vault" id="vault" data-state="locked">
+        <div class="vault-back">ACCESS<br>GRANTED</div>
+        <div class="vault-door"><span class="wheel"></span></div>
+        <div class="vault-leds"><i class="led r"></i><i class="led g"></i></div>
+      </div>
+      <div class="gbox stack">
+        <label class="lbl" for="pwA" style="margin:0">password</label>
+        <input class="field" id="pwA" type="password" autocomplete="off">
+        <label class="lbl" for="pwB" style="margin:0">confirmPassword</label>
+        <input class="field" id="pwB" type="password" autocomplete="off">
+        <div class="note" id="pwBanner"></div>
+      </div>
+      <pre class="code" style="margin-top:14px"><code><span class="tk-kw">const</span> passwordsMatch: ValidatorFn = (group) =&gt; {
+  <span class="tk-kw">const</span> p = group.get(<span class="tk-str">'password'</span>)?.value;
+  <span class="tk-kw">const</span> c = group.get(<span class="tk-str">'confirmPassword'</span>)?.value;
+  <span class="tk-kw">return</span> p === c ? <span class="tk-kw">null</span> : { passwordMismatch: <span class="tk-kw">true</span> };
+};</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     16 · REACTIVE FORMS — FORM ARRAY
+     ===================================================================== -->
+<section id="s16" class="slide alt" data-chapter="Reactive Forms" data-label="Form Array">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">16 · Reactive Forms</div>
+      <h2 class="h-title rv">Angular - Reactive Forms - Form Array</h2>
+      <blockquote class="quote rv">"If a FormGroup is a fixed "squad" of fields, then a FormArray is a dynamic list."</blockquote>
+      <p class="rv">You use a FormArray whenever you don't know how many inputs the user will need ahead of time.</p>
+      <p class="rv" style="margin-bottom:10px">Common examples include:</p>
+      <ul class="bullets-c rv">
+        <li><b>Adding Multiple Phone Numbers:</b> A "plus" button that adds a new input field.</li>
+        <li><b>A Shopping List:</b> Adding items to an order.</li>
+      </ul>
+      <figure class="fig mascot bob rv-s" style="margin-top:16px; max-width:420px"><img src="img/image60.png" alt="Otter gymnast balancing on a beam"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="squad" style="margin-top:0">
+      <div class="gadget-head"><h4>Supply drop: a list that grows</h4><div class="chips" id="faMode"><button class="chip on" data-mode="phone">Phone numbers</button><button class="chip" data-mode="shop">Shopping list</button></div></div>
+      <div class="stack" id="faRows"></div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="faAdd">+ Add</button><span class="mono muted" id="faCount" style="font-size:13px"></span></div>
+      <span class="lbl" style="margin-top:16px">form.value</span>
+      <pre class="code"><code id="faJson"></code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     17 · REACTIVE FORMS — FORM ARRAY CODE
+     ===================================================================== -->
+<section id="s17" class="slide" data-chapter="Reactive Forms" data-label="Form Array code">
+  <div class="wrap">
+    <div class="eyebrow rv">17 · Reactive Forms</div>
+    <h2 class="h-title rv">Angular - Reactive Forms - Form Array</h2>
+    <div class="grid2 top">
+      <div class="stack">
+        <div class="fig code rv"><img src="img/image29.png" alt="TypeScript: a FormGroup with a skills FormArray, getter skills, addSkill and removeSkill"></div>
+        <div class="fig code rv" style="--d:.1s"><img src="img/image38.png" alt="Template: a form with a loop over skills.controls, an input and a remove button per skill"></div>
+      </div>
+      <div class="gadget rv-r" data-skin="holo" style="margin-top:0">
+        <div class="gadget-head"><h4>The FormArray API, one call at a time</h4><span class="gtag">Try it</span></div>
+        <div class="row" style="gap:8px">
+          <button class="btn sm" id="faPush">push(new FormControl(…))</button>
+          <button class="btn sm" id="faRemove">removeAt(last)</button>
+          <button class="btn sm" id="faAt">at(0).value</button>
+          <button class="btn sm" id="faLen">controls.length</button>
+        </div>
+        <div class="stackview" id="faStack"></div>
+        <span class="lbl">Log</span>
+        <div class="log" id="faLog"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     QUICK CHECK 2 — REACTIVE FORMS
+     ===================================================================== -->
+<section id="q2" class="slide quiz-slide alt" data-chapter="Reactive Forms" data-label="Quick check 2">
+  <div class="wrap">
+    <div class="eyebrow rv">Quick check · Q2</div>
+    <h2 class="h-title rv">Reactive forms in 3 questions</h2>
+    <div class="quiz-card rv" data-quiz data-skin="holo">
+      <div class="quiz-q" data-q>
+        <h4>1. A FormGroup is marked INVALID when…</h4>
+        <div class="opts">
+          <button class="opt" data-exp="That is the state where the group is VALID."><span class="k">A</span>all of its children are valid</button>
+          <button class="opt" data-ok data-exp="If one input in the group is invalid, the entire group is marked as invalid."><span class="k">B</span>one of its inputs is invalid</button>
+          <button class="opt" data-exp="A group without children has nothing to be invalid about."><span class="k">C</span>it has no children</button>
+          <button class="opt" data-exp="Touched is a state of the control, it does not make a group invalid."><span class="k">D</span>the user has touched it</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-q" data-q>
+        <h4>2. Which structure do you use when you don't know how many inputs the user will need?</h4>
+        <div class="opts">
+          <button class="opt" data-exp="A FormControl is a single input."><span class="k">A</span>FormControl</button>
+          <button class="opt" data-exp="A FormGroup is a fixed squad of fields."><span class="k">B</span>FormGroup</button>
+          <button class="opt" data-ok data-exp="FormArray is the dynamic list of controls."><span class="k">C</span>FormArray</button>
+          <button class="opt" data-exp="NgForm belongs to template-driven forms."><span class="k">D</span>NgForm</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-q" data-q>
+        <h4>3. What does a FormControl track?</h4>
+        <div class="opts">
+          <button class="opt" data-ok data-exp="A FormControl tracks the value, the validation status and the user interaction of one input."><span class="k">A</span>the value and validation status of a single input</button>
+          <button class="opt" data-exp="Tracking the whole form is the FormGroup's job."><span class="k">B</span>all the controls of a whole form</button>
+          <button class="opt" data-exp="Forms are not related to the router state."><span class="k">C</span>the router state</button>
+          <button class="opt" data-exp="Angular handles the DOM; the control handles the value."><span class="k">D</span>the DOM tree</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-score">
+        <span>Score <b class="qs">0</b> / 3</span>
+        <div class="bar-track"><i></i></div>
+        <button class="btn sm reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     18 · CHAPTER — VALIDATORS
+     ===================================================================== -->
+<section id="s18" class="slide chapter" data-chapter="Validators" data-label="Validators">
+  <div class="chap-left">
+    <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="arc" d="M-20 520 C 200 200, 520 160, 840 420"/>
+      <path class="arc gold" d="M-20 610 C 240 330, 560 300, 840 540"/>
+    </svg>
+    <div class="chap-num">04</div>
+    <div class="chap-box chap-title">Validators</div>
+    <div class="chap-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="chap-right">
+    <h3>Inside this chapter</h3>
+    <ul class="chap-list">
+      <li class="rv" style="--d:.1s"><b>19</b><span>Built-in validators</span></li>
+      <li class="rv" style="--d:.2s"><b>20</b><span>Custom validators</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     19 · VALIDATORS — BUILT-IN
+     ===================================================================== -->
+<section id="s19" class="slide" data-chapter="Validators" data-label="Built-in validators">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">19 · Validators</div>
+      <h2 class="h-title rv">Angular - Validators</h2>
+      <p class="lead rv">is a function that checks a form control and determines if the value is "good" or "bad."</p>
+      <p class="rv">Angular comes with a set of standard rules ready to use from the <code>@angular/forms</code> package. These handle the most common scenarios:</p>
+      <ul class="bullets-c rv" style="margin-bottom:18px">
+        <li><b>Validators.required:</b> The field cannot be empty.</li>
+        <li><b>Validators.minLength(n) / maxLength(n):</b> Checks text length.</li>
+        <li><b>Validators.email:</b> Ensures the text follows a basic email pattern.</li>
+        <li><b>Validators.pattern(regex):</b> Checks the input against a specific Regular Expression.</li>
+      </ul>
+      <figure class="fig mascot bob rv-s" style="max-width:340px"><img src="img/image58.png" alt="Police otter checking a form with a magnifying glass, while a tiny phone form gets a green check"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="case" style="margin-top:0">
+      <div class="gadget-head"><h4>Case file: the validators</h4><span class="gtag">Switch them on</span></div>
+      <div class="chips" id="vlChips" style="margin-bottom:14px">
+        <button class="chip on" data-k="required">required</button>
+        <button class="chip" data-k="min">minLength(5)</button>
+        <button class="chip" data-k="email">email</button>
+        <button class="chip" data-k="pattern">pattern(/^[A-Z]/)</button>
+      </div>
+      <input class="field" id="vlInput" value="ada" autocomplete="off" aria-label="Value to validate">
+      <div class="vl" id="vlRows" style="margin-top:14px"></div>
+      <div class="note" id="vlVerdict" style="margin-top:14px"></div>
+      <span class="lbl" style="margin-top:14px">control.errors</span>
+      <pre class="code"><code id="vlErrs"></code></pre>
+      <p class="muted" style="font-size:13px; margin:12px 0 0">Empty values pass minLength, email and pattern: only <b>required</b> complains about an empty field.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     20 · VALIDATORS — CUSTOM
+     ===================================================================== -->
+<section id="s20" class="slide alt" data-chapter="Validators" data-label="Custom validators">
+  <div class="wrap">
+    <div class="eyebrow rv">20 · Validators</div>
+    <h2 class="h-title rv">Angular - Validators</h2>
+    <div class="grid2 top">
+      <div>
+        <p class="lead rv">Sometimes the built-in rules aren't enough. In this case, you write a function.</p>
+        <div class="stack" style="margin-top:18px">
+          <div class="fig code rv"><img src="img/image30.png" alt="A custom validator function forbiddenNameValidator that returns an error object when the name matches"></div>
+          <div class="fig code rv" style="--d:.1s"><img src="img/image33.png" alt="A FormGroup where a FormControl receives a required validator and a custom noSpaces validator in an array"></div>
+        </div>
+      </div>
+      <div class="gadget rv-r" data-skin="night" style="margin-top:0">
+        <div class="gadget-head"><h4>Write a forbidden-name validator</h4><span class="gtag">Custom</span></div>
+        <div class="chips" id="fnChips" style="margin-bottom:14px">
+          <button class="chip on" data-word="admin">/admin/</button>
+          <button class="chip" data-word="bob">/bob/</button>
+          <button class="chip" data-word="root">/root/</button>
+        </div>
+        <div class="club" id="fnClub" data-state="idle">
+          <div class="door"><span class="door-l"></span><span class="door-r"></span></div>
+          <span class="neon" id="fnNeon">Who goes there?</span>
+        </div>
+        <div class="badge"><small>Guest badge</small><b id="fnName">—</b></div>
+        <input class="field" id="fnIn" value="" placeholder="type a username, e.g. admin_42" autocomplete="off" aria-label="Username">
+        <div class="row" style="margin-top:12px; gap:10px"><span class="pill" id="fnStatus">VALID</span><span class="stamp" id="fnStamp" hidden>Forbidden</span></div>
+        <pre class="code" style="margin-top:12px"><code id="fnCode"></code></pre>
+        <span class="lbl" style="margin-top:14px">control.errors</span>
+        <div class="out" id="fnOut" style="font-size:14px">null</div>
+        <p class="muted" style="font-size:13px; margin:12px 0 0">The check is case sensitive, just like the regex in the code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab1" class="slide" data-chapter="Validators" data-label="Lab · Bug hunt">
+  <div class="wrap">
+    <div class="eyebrow rv">Lab · Validators</div>
+    <h2 class="h-title rv">Bug hunt: which validator catches which bug?</h2>
+    <p class="lead rv">Four sign-up fields are broken. Pick a validator from the toolbox, then click the field it should catch. A wrong guess shakes the card, so think before you click.</p>
+    <div class="gadget rv" data-skin="night">
+      <div class="gadget-head"><h4>Catch the bugs</h4><span class="gtag" id="bhScore">0 / 4 caught</span></div>
+      <span class="lbl">Toolbox</span>
+      <div class="chips" id="bhTools" style="margin:8px 0 16px">
+        <button class="chip" data-v="required">Validators.required</button>
+        <button class="chip" data-v="minlength">Validators.minLength(5)</button>
+        <button class="chip" data-v="email">Validators.email</button>
+        <button class="chip" data-v="pattern">Validators.pattern(/^[A-Z]/)</button>
+        <button class="chip" data-v="maxlength">Validators.maxLength(8)</button>
+      </div>
+      <div class="bh-grid" id="bhGrid">
+        <button class="bh-card" data-id="name"><span class="bh-h">name</span><span class="bh-v">""</span><span class="bh-msg">Bug: the field is empty.</span><span class="stamp good" hidden>Caught</span></button>
+        <button class="bh-card" data-id="username"><span class="bh-h">username</span><span class="bh-v">"ada"</span><span class="bh-msg">Bug: too short, only 3 characters.</span><span class="stamp good" hidden>Caught</span></button>
+        <button class="bh-card" data-id="email"><span class="bh-h">email</span><span class="bh-v">"ada@mail"</span><span class="bh-msg">Bug: there is no dot after the @.</span><span class="stamp good" hidden>Caught</span></button>
+        <button class="bh-card" data-id="code"><span class="bh-h">code</span><span class="bh-v">"hello"</span><span class="bh-msg">Bug: it does not start with a capital letter.</span><span class="stamp good" hidden>Caught</span></button>
+      </div>
+      <div class="note" id="bhMsg">Pick a validator, then a field.</div>
+      <div class="row" style="margin-top:12px; justify-content:space-between"><span class="mono muted" id="bhTries" style="font-size:12px">wrong guesses: 0</span><button class="btn sm" id="bhReset">Reset</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     21 · CHAPTER — DESIGN PATTERNS
+     ===================================================================== -->
+<section id="s21" class="slide chapter" data-chapter="Design Patterns" data-label="Design Patterns">
+  <div class="chap-left">
+    <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="arc" d="M-20 520 C 200 200, 520 160, 840 420"/>
+      <path class="arc gold" d="M-20 610 C 240 330, 560 300, 840 540"/>
+    </svg>
+    <div class="chap-num">05</div>
+    <div class="chap-box chap-title">Design Patterns</div>
+    <div class="chap-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="chap-right">
+    <h3>Inside this chapter</h3>
+    <ul class="chap-list">
+      <li class="rv" style="--d:.06s"><b>22</b><span>Design patterns</span></li>
+      <li class="rv" style="--d:.12s"><b>23</b><span>Singleton</span></li>
+      <li class="rv" style="--d:.18s"><b>24</b><span>The shared service concept</span></li>
+      <li class="rv" style="--d:.24s"><b>25</b><span>Dependency injection</span></li>
+      <li class="rv" style="--d:.3s"><b>26</b><span>The car &amp; engine</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     22 · DESIGN PATTERNS — INTRO
+     ===================================================================== -->
+<section id="s22" class="slide" data-chapter="Design Patterns" data-label="Design patterns">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">22 · Design Patterns</div>
+      <h2 class="h-title rv">Angular - Design Patterns</h2>
+      <p class="lead rv">Is a reusable, battle-tested solution to a common problem in software design.</p>
+      <p class="rv">Design patterns are akin to customizable blueprints for solving recurring software architecture problems.</p>
+      <figure class="fig mascot bob rv-s" style="max-width:340px; margin-top:16px"><img src="img/image50.png" alt="Otter pointing at a blueprint"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="blueprint" style="margin-top:0">
+      <div class="gadget-head"><h4>Edit the blueprint, reuse it everywhere</h4><span class="gtag">Pattern</span></div>
+      <div class="bp">
+        <span class="lbl">Blueprint · a labelled field</span>
+        <input class="field" id="bpLabel" value="Name" autocomplete="off" aria-label="Blueprint label">
+        <div class="row" style="margin-top:12px; gap:8px">
+          <button class="btn primary" id="bpStamp">Reuse blueprint</button>
+          <button class="btn" id="bpClear">Clear copies</button>
+        </div>
+      </div>
+      <div class="bp-grid" id="bpGrid"></div>
+      <p class="muted" style="font-size:13px; margin:14px 0 0">Every copy is an instance of the same blueprint: change the label above and all copies follow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     23 · DESIGN PATTERNS — SINGLETON
+     ===================================================================== -->
+<section id="s23" class="slide alt" data-chapter="Design Patterns" data-label="Singleton">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">23 · Design Patterns</div>
+      <h2 class="h-title rv">Angular - Singleton</h2>
+      <h3 class="h-sub rv">One Instance to Rule Them All</h3>
+      <p class="rv">A <span class="term" tabindex="0" data-tip="Singleton: a design pattern where a class has exactly one instance, shared by everything that uses it.">Singleton</span> is a design pattern that restricts the instantiation of a class to <b>one single instance</b> across the entire application.</p>
+      <p class="rv">This ensures that every component shares the <b>exact same data store</b> and state, preventing unnecessary memory usage and disjointed app states.</p>
+    </div>
+    <figure class="fig mascot bob rv-s" style="max-width:360px"><img src="img/image32.jpg" alt="Otter in a hooded cloak holding a golden ring, saying My precious"></figure>
+  </div>
+  <div class="wrap">
+    <div class="gadget rv" data-skin="ring">
+      <div class="gadget-head"><h4>Two components, one counter</h4>
+        <div class="chips" id="sgMode"><button class="chip on" data-m="root">providedIn: 'root'</button><button class="chip" data-m="local">providers: [ ] in each component</button></div>
+      </div>
+      <div class="ring-stage" id="ringStage">
+        <div class="sg-comp" id="sgCompA"><h5>Component A</h5><div class="sg-num" id="sgA">0</div><button class="btn sm" data-who="A">+1</button><i class="mini" aria-hidden="true"></i></div>
+        <div class="sg-core" id="sgCore"><b>CounterService</b><div class="sg-num" id="sgS">0</div><small id="sgNote">one instance · shared by everyone</small></div>
+        <div class="sg-comp" id="sgCompB"><h5>Component B</h5><div class="sg-num" id="sgB">0</div><button class="btn sm" data-who="B">+1</button><i class="mini" aria-hidden="true"></i></div>
+      </div>
+      <pre class="code"><code id="sgCode"></code></pre>
+      <div class="log" id="sgLog" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     24 · DESIGN PATTERNS — THE SHARED SERVICE (visual example)
+     ===================================================================== -->
+<section id="s24" class="slide" data-chapter="Design Patterns" data-label="Shared service">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">24 · Design Patterns</div>
+      <h2 class="h-title rv">Angular - Singleton Visual Example</h2>
+      <h3 class="h-sub rv">The Shared Service Concept</h3>
+      <p class="rv">Both components communicate with the exact same instance.</p>
+      <figure class="fig rv-s" style="margin-top:18px"><img src="img/image40.jpg" alt="A glowing sphere surrounded by small hexagon nodes, representing one source of truth"><figcaption>One Source of Truth</figcaption></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="ring" style="margin-top:0">
+      <div class="gadget-head"><h4>Send an update through the singleton</h4><span class="gtag">Observe</span></div>
+      <div class="net" id="net">
+        <svg class="net-lines" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="18" y1="28.1" x2="50" y2="28.1"/>
+          <line x1="50" y1="28.1" x2="82" y2="28.1"/>
+        </svg>
+        <div class="nd" id="pkA" style="left:18%; top:50%"><b>Component A</b><small>reads / writes state</small><button class="btn sm" id="pkWrite">Write state</button></div>
+        <div class="nd core" id="pkS" style="left:50%; top:50%"><b>Singleton service</b><small>holds global state</small><div class="sg-num" id="pkVal">0</div></div>
+        <div class="nd" id="pkB" style="left:82%; top:50%"><b>Component B</b><small>observes changes</small><div class="sg-num" id="pkBVal">0</div></div>
+      </div>
+      <div class="log" id="pkLog" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     25 · DEPENDENCY INJECTION — CONCEPT
+     ===================================================================== -->
+<section id="s25" class="slide" data-chapter="Design Patterns" data-label="Dependency injection">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">25 · Design Patterns</div>
+      <h2 class="h-title rv">Angular - Dependency Injection</h2>
+      <h3 class="h-sub rv">Decoupling Class Creation &amp; Usage</h3>
+      <p class="rv">The <span class="term" tabindex="0" data-tip="Dependency Injection: a class receives what it needs from outside instead of creating it.">Dependency Injection (DI)</span> design pattern separates the creation of client dependencies from the client's behavior, promoting loose coupling.</p>
+      <p class="rv">Instead of manually instantiating classes, classes request their dependencies directly via the <b>constructor</b>.</p>
+      <figure class="fig mascot bob rv-s" style="max-width:340px; margin-top:16px"><img src="img/image39.jpg" alt="Otter doctor attaching a part to a machine"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="factory" style="margin-top:0">
+      <div class="gadget-head"><h4>Who creates the engine?</h4>
+        <label class="switch"><span>Manual</span><input type="checkbox" id="diSwitch" aria-label="Injected or manual"><i></i><span>Injected</span></label>
+      </div>
+      <div class="line-stage" id="diStage" data-mode="manual">
+        <div class="ds-belt" aria-hidden="true"></div>
+        <div class="ds-car"><b>Car</b><span class="ds-slot" id="diSlot">engine = new GasEngine()</span></div>
+        <div class="ds-crate"><span>GasEngine<small>from outside</small></span></div>
+        <div class="ds-build"><span>The car builds its own GasEngine…</span><div class="bar"><i></i></div></div>
+      </div>
+      <pre class="code"><code id="diCode"></code></pre>
+      <div class="out" id="diOut" style="display:block; margin-top:14px; min-height:70px; font:500 15px/1.6 var(--body)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     26 · DEPENDENCY INJECTION — THE CAR & ENGINE
+     ===================================================================== -->
+<section id="s26" class="slide alt" data-chapter="Design Patterns" data-label="Car &amp; engine">
+  <div class="wrap">
+    <div class="eyebrow rv">26 · Design Patterns</div>
+    <h2 class="h-title rv">Angular - Dependency Injection - The "Car &amp; Engine" Concept</h2>
+    <div class="grid2 top">
+      <div>
+        <p class="lead rv">Without DI, a Car hardcodes a specific engine inside its constructor. With DI, the engine is injected from the outside, allowing flexible swapping.</p>
+        <p class="rv"><b>Traditional Coupling (No DI):</b> The Car class manually creates <code>new GasEngine()</code>. If you want to change to an <code>ElectricEngine</code>, you must rewrite the Car class itself.</p>
+        <p class="rv"><b>With Dependency Injection:</b> The Car constructor accepts any generic Engine interface. An external assembler passes the specific engine instance in.</p>
+      </div>
+      <figure class="fig rv-r" style="margin:0"><img src="img/image59.jpg" alt="Diagram: traditional coupling with a Car that creates its GasEngine, versus dependency injection with an external assembler passing the engine in"></figure>
+    </div>
+    <div class="gadget rv" data-skin="steam">
+      <div class="gadget-head"><h4>Swap the engine</h4>
+        <div class="chips" id="carMode"><button class="chip on" data-m="nodi">No DI</button><button class="chip" data-m="di">With DI</button></div>
+      </div>
+      <div class="grid2 top">
+        <div class="gbox stack">
+          <div class="car-stage">
+            <div class="puffs" id="carPuffs" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="car" id="car" data-mode="nodi">
+              <div class="car-body"><span>Car</span><span class="eng-slot" id="engSlot">GasEngine</span></div>
+              <p class="car-note" id="carNote"></p>
+              <div class="car-wheels" aria-hidden="true"><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn" id="swapGas">Use GasEngine</button>
+            <button class="btn" id="swapElec">Use ElectricEngine</button>
+          </div>
+        </div>
+        <div>
+          <pre class="code"><code id="carCode"></code></pre>
+          <div class="log" id="carLog" style="margin-top:12px; min-height:96px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     27 · CHAPTER — SERVICES
+     ===================================================================== -->
+<section id="s27" class="slide chapter" data-chapter="Services" data-label="Services">
+  <div class="chap-left">
+    <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="arc" d="M-20 520 C 200 200, 520 160, 840 420"/>
+      <path class="arc gold" d="M-20 610 C 240 330, 560 300, 840 540"/>
+    </svg>
+    <div class="chap-num">06</div>
+    <div class="chap-box chap-title">Services</div>
+    <div class="chap-stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="chap-right">
+    <h3>Inside this chapter</h3>
+    <ul class="chap-list">
+      <li class="rv" style="--d:.06s"><b>28</b><span>Services</span></li>
+      <li class="rv" style="--d:.12s"><b>29</b><span>Service code</span></li>
+      <li class="rv" style="--d:.18s"><b>30</b><span>Why services?</span></li>
+      <li class="rv" style="--d:.24s"><b>31</b><span>Dependency injection in Angular</span></li>
+      <li class="rv" style="--d:.3s"><b>32</b><span>Built-in services</span></li>
+      <li class="rv" style="--d:.36s"><b>33</b><span>Services vs components</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     28 · SERVICES — INTRO
+     ===================================================================== -->
+<section id="s28" class="slide" data-chapter="Services" data-label="Services">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">28 · Services</div>
+      <h2 class="h-title rv">Angular - Services</h2>
+      <ul class="bullets-c rv" style="margin-bottom:18px">
+        <li>A <b>Service</b> is a class with a specific, well-defined purpose that is separate from components.</li>
+        <li>It handles business logic, data fetching, and state management allowing data and functions to be shared across multiple components throughout the application.</li>
+        <li>It is created using <code>@Injectable({ providedIn: 'root' })</code>, making it shared across all the application (Singleton).</li>
+      </ul>
+    </div>
+    <figure class="fig mascot bob rv-s" style="max-width:460px"><img src="img/image41.jpg" alt="Two otters with a SERVICE and COMPONENT diagram, one carries a DATA backpack"></figure>
+  </div>
+  <div class="wrap">
+    <div class="gadget rv" data-skin="hub">
+      <div class="gadget-head"><h4>One service, every consumer</h4><span class="gtag">providedIn: 'root'</span></div>
+      <div class="grid2 top">
+        <div>
+          <pre class="code"><button class="copy" data-copy>Copy</button><code><span class="tk-kw">import</span> { Injectable } <span class="tk-kw">from</span> <span class="tk-str">'@angular/core'</span>;
+
+<span class="tk-attr">@Injectable</span>({
+  <span class="tk-kw">providedIn</span>: <span class="tk-str">'root'</span>   <span class="tk-com">// one shared instance for the whole app</span>
+})
+<span class="tk-kw">export class</span> DataService {
+  <span class="tk-com">// data fetching, business logic, shared state</span>
+}</code></pre>
+        </div>
+        <div>
+          <div class="hub" id="hub">
+            <svg class="hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="50" y1="46" x2="16" y2="20"/>
+              <line x1="50" y1="46" x2="84" y2="20"/>
+              <line x1="50" y1="46" x2="50" y2="84"/>
+            </svg>
+            <div class="hub-core" id="hubCore"><b>root injector</b><small>DataService · 1 instance</small></div>
+            <div class="hub-node" data-n="0" style="left:16%; top:20%">AppComponent<small>uses it ×0</small></div>
+            <div class="hub-node" data-n="1" style="left:84%; top:20%">HeaderComponent<small>uses it ×0</small></div>
+            <div class="hub-node" data-n="2" style="left:50%; top:84%">ProductListComponent<small>uses it ×0</small></div>
+          </div>
+          <button class="btn primary hub-send" id="hubSend">Inject DataService into every consumer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     29 · SERVICES — CODE & A LIVE CALL
+     ===================================================================== -->
+<section id="s29" class="slide alt" data-chapter="Services" data-label="Service code">
+  <div class="wrap grid2 top">
+    <div class="stack">
+      <div class="fig code rv"><img src="img/image47.png" alt="TypeScript: TestService injectable in root with a getHelloMessage method that returns a string"></div>
+      <figure class="fig mascot bob rv-s" style="max-width:320px"><img src="img/image49.png" alt="Otter teacher pointing with a stick at the board"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="chalk" style="margin-top:0">
+      <div class="gadget-head"><h4>Call the service from a component</h4><span class="gtag">getHelloMessage()</span></div>
+      <div class="frames" id="tsFrames">
+        <div class="frame">component: testService.getHelloMessage()</div>
+        <div class="frame">service: return 'Hello from Test Service!'</div>
+        <div class="frame">template: {{ message }}</div>
+      </div>
+      <div class="gbox stack">
+        <span class="lbl">Component template · {{ message }}</span>
+        <div class="out" style="min-height:60px"><span class="mut">message →</span> <b class="typed" id="tsMsg"></b></div>
+        <button class="btn primary" id="tsCall">Call getHelloMessage()</button>
+      </div>
+      <div class="log" id="tsLog" style="margin-top:14px; min-height:96px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     30 · SERVICES — WHY SERVICES (refactor)
+     ===================================================================== -->
+<section id="s30" class="slide" data-chapter="Services" data-label="Why services?">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">30 · Services</div>
+      <h2 class="h-title rv">Angular - Why Services?</h2>
+      <ul class="bullets-c rv" style="margin-bottom:18px">
+        <li>Components can become <b>"bloated"</b> and difficult to maintain</li>
+        <li>The UI gets tangled with the complex <b>business logic</b></li>
+        <li>You can <b>reuse</b> the service in multiple components</li>
+      </ul>
+      <p class="muted rv" style="font-size:15px">*This concept is an "architectural pattern" so it's fairly common in most programming languages.</p>
+      <figure class="fig rv-s" style="margin-top:18px"><img src="img/image44.jpg" alt="The original slide: a component that fetches data, filters lists and calculates totals, tangled together"></figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gadget rv" data-skin="crane">
+      <div class="gadget-head"><h4>Refactor: move the business logic out</h4><span class="gtag">Move blocks</span></div>
+      <div class="crane-bar" aria-hidden="true"></div>
+      <div class="rf">
+        <div class="rf-panel" id="rfComp">
+          <h5>Component <b id="rfCompN">3</b></h5>
+          <div class="rf-block" data-r="Fetch data"><div><b>Fetch data</b><small>HTTP calls</small></div><button class="btn sm rf-move">Move to service →</button></div>
+          <div class="rf-block" data-r="Filter lists"><div><b>Filter lists</b><small>business rules</small></div><button class="btn sm rf-move">Move to service →</button></div>
+          <div class="rf-block" data-r="Calculate totals"><div><b>Calculate totals</b><small>business rules</small></div><button class="btn sm rf-move">Move to service →</button></div>
+          <div class="rf-empty" id="rfEmptyC" hidden>Nothing left: the component only renders the view.</div>
+        </div>
+        <div class="rf-panel svc" id="rfSvc">
+          <h5>Service <b id="rfSvcN">0</b></h5>
+          <div class="rf-empty" id="rfEmptyS">Empty. Move a responsibility here.</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px; justify-content:space-between">
+        <button class="btn sm" id="rfReset">Move everything back</button>
+        <span class="mono muted" style="font-size:12px">component: view &amp; interaction only</span>
+      </div>
+      <div class="log" id="rfLog2" style="margin-top:12px; min-height:96px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     31 · SERVICES — DI IN ANGULAR (syntax)
+     ===================================================================== -->
+<section id="s31" class="slide alt" data-chapter="Services" data-label="DI in Angular">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">31 · Services</div>
+      <h2 class="h-title rv">Angular - Dependency Injection In Angular</h2>
+      <span class="lbl rv" style="margin-top:14px">What is it?</span>
+      <p class="lead rv" style="margin-bottom:22px">A design pattern where a class receives its dependencies from external sources rather than creating them itself.</p>
+      <figure class="fig mascot bob rv-s" style="max-width:380px"><img src="img/image43.jpg" alt="Otter engineer with a DEPENDENCY bubble, connecting a robot to a tool"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="factory" style="margin-top:0">
+      <div class="gadget-head"><h4>Plug it in: two ways to inject</h4><span class="gtag">Syntax</span></div>
+      <div class="tabs" data-tabs>
+        <button class="tab on" data-tab="ctor">Constructor</button>
+        <button class="tab" data-tab="inject">inject()</button>
+      </div>
+      <div class="panel on" data-panel="ctor">
+        <div class="plugrow"><span class="plug-part">MyService</span><span class="arrow">→</span><span class="socket-part">constructor(…)</span></div>
+        <pre class="code"><button class="copy" data-copy>Copy</button><code><span class="tk-kw">export class</span> ProductComponent {
+  <span class="tk-kw">constructor</span>(<span class="tk-kw">private</span> myService: MyService) {}
+}</code></pre>
+        <p class="muted" style="margin:12px 0 0; font-size:15px">The classic style: the dependency is a constructor parameter, and Angular passes the instance in when it creates the class.</p>
+      </div>
+      <div class="panel" data-panel="inject">
+        <div class="plugrow"><span class="plug-part">MyService</span><span class="arrow">→</span><span class="socket-part">inject(…)</span></div>
+        <pre class="code"><button class="copy" data-copy>Copy</button><code><span class="tk-kw">export class</span> ProductComponent {
+  myService = inject(MyService);
+}</code></pre>
+        <p class="muted" style="margin:12px 0 0; font-size:15px">The modern style: call <code>inject()</code> when a field is set up. No constructor is needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     32 · SERVICES — BUILT-IN SERVICES
+     ===================================================================== -->
+<section id="s32" class="slide" data-chapter="Services" data-label="Built-in services">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">32 · Services</div>
+      <h2 class="h-title rv">Angular - Services</h2>
+      <p class="lead rv">Angular comes with many built-in services out of the box:</p>
+      <div class="drawers rv" id="bsChips">
+        <button class="drawer" data-s="http">HttpClient</button>
+        <button class="drawer" data-s="form">FormBuilder</button>
+        <button class="drawer" data-s="loc">Location</button>
+        <button class="drawer" data-s="ren">Renderer2</button>
+        <button class="drawer" data-s="cdr">ChangeDetectorRef</button>
+      </div>
+      <p class="rv muted" style="font-size:14px">Open a drawer to see what the service is for. The terminal shows the command that creates your own service.</p>
+    </div>
+    <div class="gadget rv-r" data-skin="factory" style="margin-top:0">
+      <div class="gadget-head"><h4>Service explorer</h4><span class="gtag">Open a drawer</span></div>
+      <div class="svc-info" id="bsOut">Pick a service above.</div>
+      <pre class="code" style="margin-top:12px"><code id="bsCode">this.http.get&lt;Product[]&gt;('/api/products');</code></pre>
+      <span class="lbl" style="margin-top:16px">Terminal</span>
+      <div class="cli">
+        <div><span class="prompt">$</span>ng generate service <input id="cliName" value="user" spellcheck="false" autocomplete="off" aria-label="Service name"></div>
+        <div id="cliOut" style="margin-top:6px"></div>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn sm primary" id="cliRun">Run</button><span class="mono muted" style="font-size:12px">Command: ng generate service [name]</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     33 · SERVICES vs COMPONENTS
+     ===================================================================== -->
+<section id="s33" class="slide alt" data-chapter="Services" data-label="Services vs components">
+  <div class="wrap grid2 top">
+    <div>
+      <div class="eyebrow rv">33 · Services</div>
+      <h2 class="h-title rv">Angular - Services vs Components</h2>
+      <ul class="bullets-c" style="margin-bottom:18px">
+        <li class="rv"><b>Separation of Concerns:</b> Components should only focus on rendering the view and handling user interactions.</li>
+        <li class="rv" style="--d:.06s"><b>Reusability:</b> A component's logic is tied to its template. Service logic can be used anywhere.</li>
+        <li class="rv" style="--d:.12s"><b>Testing:</b> It is much easier to unit test business logic in a service than inside a component with DOM dependencies.</li>
+        <li class="rv" style="--d:.18s"><b>Lifespan:</b> Components are destroyed when the user navigates away. Services can live on.</li>
+      </ul>
+      <figure class="fig mascot bob rv-s" style="max-width:360px"><img src="img/image48.jpg" alt="Otter meditating on a balance between COMPONENTS and SERVICES"></figure>
+    </div>
+    <div class="gadget rv-r" data-skin="hub" style="margin-top:0">
+      <div class="gadget-head"><h4>Navigate away and come back</h4><span class="gtag">Lifespan</span></div>
+      <div class="scale" id="scale" data-away="0">
+        <div class="beam"></div>
+        <div class="fulcrum"></div>
+        <div class="pan pan-l" id="lfComp">
+          <span class="lbl">Component · local count</span>
+          <div class="sg-num" id="lfLocal">0</div>
+          <button class="btn sm" id="lfInc">+1</button>
+        </div>
+        <div class="pan pan-r" id="lfSvc">
+          <span class="lbl">Service · lives on</span>
+          <div class="sg-num" id="lfShared">0</div>
+          <small>shared count</small>
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px; justify-content:space-between">
+        <button class="btn" id="lfNav">Navigate away</button>
+        <span class="mono muted" style="font-size:12px">+1 updates both</span>
+      </div>
+      <div class="log" id="lfLog" style="margin-top:12px; min-height:96px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="lab2" class="slide" data-chapter="Services" data-label="Lab · Assemble">
+  <div class="wrap">
+    <div class="eyebrow rv">Lab · Services</div>
+    <h2 class="h-title rv">Assemble a service, one line at a time</h2>
+    <p class="lead rv">Click the parts in the order a service file needs them. Every wrong click shakes the bench.</p>
+    <div class="gadget rv" data-skin="factory">
+      <div class="gadget-head"><h4>Build counter.service.ts</h4><span class="gtag" id="asCount">0 / 5 parts</span></div>
+      <div class="grid2 top">
+        <div>
+          <span class="lbl">Parts, shuffled</span>
+          <div class="as-parts" id="asParts"></div>
+        </div>
+        <div>
+          <span class="lbl">counter.service.ts</span>
+          <pre class="code as-code"><code id="asCode"></code></pre>
+          <div class="note" id="asMsg" style="margin-top:12px">Click the first line the file needs.</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px; justify-content:space-between"><button class="btn sm" id="asReset">Start over</button><span class="mono muted" style="font-size:12px">Hint: imports first, the class last.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     QUICK CHECK 3 — SERVICES & DI
+     ===================================================================== -->
+<section id="q3" class="slide quiz-slide" data-chapter="Services" data-label="Quick check 3">
+  <div class="wrap">
+    <div class="eyebrow rv">Quick check · Q3</div>
+    <h2 class="h-title rv">Services &amp; DI in 3 questions</h2>
+    <div class="quiz-card rv" data-quiz data-skin="ring">
+      <div class="quiz-q" data-q>
+        <h4>1. Which setting makes a service a single shared instance across the whole app?</h4>
+        <div class="opts">
+          <button class="opt" data-exp="Components are not configured with providedIn for services."><span class="k">A</span><code>@Component({ providedIn: 'root' })</code></button>
+          <button class="opt" data-ok data-exp="That is the singleton setup of a service, from slide 28."><span class="k">B</span><code>@Injectable({ providedIn: 'root' })</code></button>
+          <button class="opt" data-exp="There is no such decorator in Angular."><span class="k">C</span><code>@Service()</code></button>
+          <button class="opt" data-exp="Directives are for DOM behaviour, not for shared data."><span class="k">D</span><code>@Directive()</code></button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-q" data-q>
+        <h4>2. Dependency Injection means…</h4>
+        <div class="opts">
+          <button class="opt" data-exp="That is the traditional coupling without DI."><span class="k">A</span>a class creates its own dependencies</button>
+          <button class="opt" data-ok data-exp="The Car receives its engine from outside, and never builds it."><span class="k">B</span>a class receives its dependencies from outside</button>
+          <button class="opt" data-exp="Classes do not copy each other's code with DI."><span class="k">C</span>classes copy each other's code</button>
+          <button class="opt" data-exp="Services are plain classes, not database tables."><span class="k">D</span>services are stored in a database</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-q" data-q>
+        <h4>3. A component is destroyed when the user navigates away. Where should data that must survive go?</h4>
+        <div class="opts">
+          <button class="opt" data-exp="A component property is lost together with the component."><span class="k">A</span>a component property</button>
+          <button class="opt" data-ok data-exp="Services can live on after the component is gone."><span class="k">B</span>a service</button>
+          <button class="opt" data-exp="Template variables live inside the template and disappear with it."><span class="k">C</span>a template variable (#name)</button>
+          <button class="opt" data-exp="Elements are re-created together with the component."><span class="k">D</span>an input element</button>
+        </div>
+        <div class="qfb"></div>
+      </div>
+      <div class="quiz-score">
+        <span>Score <b class="qs">0</b> / 3</span>
+        <div class="bar-track"><i></i></div>
+        <button class="btn sm reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     34 · OUTRO — BYE
+     ===================================================================== -->
+<section id="s34" class="slide bye" data-chapter="Outro" data-label="Bye">
+  <div class="bye-plus" aria-hidden="true"></div>
+  <div class="bye-marquee" data-par="0.35" aria-hidden="true">Bye · Bye · Bye · Bye</div>
+  <div class="wrap rv">
+    <button type="button" class="bye-box" id="byeBtn" aria-label="Bye (click for confetti)"><h2 class="bye-wave">Bye</h2></button>
+  </div>
+  <div class="bye-endbar" aria-hidden="true"></div>
+</section>
+
+</main>
+
+<footer class="foot">Angular &amp; .NET · Curs 4 · Services &amp; Forms</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
